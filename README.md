@@ -96,23 +96,4 @@ code or data, because cached parts are reused as they are.
 DiCE dominates the runtime of `e1_lc.py`, at several minutes per issuance quarter
 on a laptop.
 
-## Reproducibility
-
-Data sampling, model training and every generator are seeded. dice-ml draws from
-the global random state, so `dice_generate` seeds that state per applicant from
-(seed, issuance quarter, row). It does not use dice-ml's own `random_seed`
-argument, which re-seeds numpy before every continuous feature and thereby
-correlates the sampled features.
-
-Results that pool all four generators depend on the DiCE draw. Over three
-independent draws, with everything else fixed:
-
-| Quantity | Range |
-|---|---|
-| DiCE invalidation at 8 quarters | 19.8-20.1% |
-| Through-8 coverage, risk-controlled | 93.2-93.7% |
-| Through-8 coverage, per-horizon conformal | 78.7-79.5% |
-| Lowest 95% CI bound over horizons, risk-controlled | 90.3-92.1% |
-
-Validity is always judged by the deployed model sequence, never by loan outcomes.
 Quarters are indexed as `year * 4 + (quarter - 1)`.
